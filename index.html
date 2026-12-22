@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DabbaLoop Planner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>DabbaLoop Planner</h1>
+  <p>Returnable lunch boxes for university canteens, planned from idea to market</p>
+  <div><button id="export">Export JSON</button> <button id="print">Print summary</button> <button id="reset" class="ghost">Reset</button></div>
+</header>
+<nav><a href="#ideas">Ideas</a><a href="#score">Scorecard</a><a href="#stages">Stages</a><a href="#price">Pricing</a><a href="#factors">Factors</a><a href="#even">Break-even</a><a href="#dist">Distribution</a><a href="#summary">Summary</a></nav>
+<main>
+  <section id="ideas"><h2>Idea board</h2>
+    <form id="ideaForm">
+      <input id="ideaTitle" placeholder="Idea name" required maxlength="60" aria-label="Idea name">
+      <textarea id="ideaDesc" placeholder="Short description" maxlength="200" aria-label="Short description"></textarea>
+      <div><button id="saveIdea">Add idea</button> <button type="button" id="cancel" class="ghost" hidden>Cancel</button></div>
+    </form>
+    <div id="ideaList" class="grid"></div>
+  </section>
+  <section id="score"><h2>Weighted scorecard</h2>
+    <p>Set each weight, then score every idea from 1 to 10.</p>
+    <div id="weights" class="grid"></div>
+    <div class="scroll"><table id="scoreTable"></table></div>
+  </section>
+  <section id="stages"><h2>Stage tracker</h2>
+    <p>Tick each stage when done.</p><progress id="progress" max="7" value="0"></progress>
+    <ol id="stageList"></ol>
+  </section>
+  <section id="price"><h2>Pricing calculator</h2>
+    <p>Sample figures in rupees. The competitor is a disposable box. Replace them with your own research.</p>
+    <div id="priceInputs" class="grid"></div>
+    <div id="priceOut" class="result"></div>
+  </section>
+  <section id="factors"><h2>Pricing factors</h2><div id="factorList" class="grid"></div></section>
+  <section id="even"><h2>Break-even chart</h2>
+    <p id="evenText" class="result"></p><div id="chart"></div>
+  </section>
+  <section id="dist"><h2>Distribution</h2><div id="distList" class="grid"></div></section>
+  <section id="summary"><h2>One-page summary</h2><div id="summaryBody"></div></section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
